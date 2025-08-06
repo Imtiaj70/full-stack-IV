@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Stack Developer Questions & Answers</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #3498db;
+      padding: 10px 20px;
+      color: white;
+    }
+    nav .logo {
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      cursor: pointer;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    h2 {
+      margin-top: 40px;
+      color: #2c3e50;
+    }
+    .qa {
+      margin-bottom: 20px;
+      padding: 15px;
+      background-color: #fff;
+      border-left: 5px solid #3498db;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    .qa p {
+      margin: 5px 0;
+    }
+    .question {
+      font-weight: bold;
+    }
+    pre {
+      background: #eee;
+      padding: 10px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">FullStack Q&A</div>
+    <ul>
+      <li>Home</li>
+      <li>HTML & CSS</li>
+      <li>JavaScript</li>
+      <li>Backend</li>
+    </ul>
+  </nav>
+
+  <h1>Full Stack Developer Q&A</h1>
+
+  <h2>HTML & CSS</h2>
+  <div class="qa">
+    <p class="question">What is doctype? Why do we need it?</p>
+    <p>DOCTYPE is a declaration that tells the browser what version of HTML the page is written in. It ensures consistent rendering across browsers.</p>
+    <pre>&lt;!DOCTYPE html&gt;</pre>
+  </div>
+  <div class="qa">
+    <p class="question">What is the use of data-* attribute?</p>
+    <p>The data-* attribute is used to store extra information on HTML elements that can be used in JavaScript.</p>
+    <pre>&lt;div data-user-id="123"&gt;&lt;/div&gt;</pre>
+  </div>
+  <div class="qa">
+    <p class="question">How do you change direction of HTML text?</p>
+    <p>You can change the text direction using the 'dir' attribute.</p>
+    <pre>&lt;p dir="rtl"&gt;This text goes right to left&lt;/p&gt;</pre>
+  </div>
+  <div class="qa">
+    <p class="question">What is semantic tag?</p>
+    <p>Semantic tags clearly describe their meaning to both the browser and the developer.</p>
+    <pre>&lt;article&gt;, &lt;section&gt;, &lt;header&gt;, &lt;footer&gt;</pre>
+  </div>
+  <div class="qa">
+    <p class="question">What are the differences between div and span?</p>
+    <p>div is a block-level element, while span is an inline element.</p>
+    <pre>&lt;div&gt;This is a block&lt;/div&gt;
+&lt;span&gt;This is inline&lt;/span&gt;</pre>
+  </div>
+  <div class="qa">
+    <p class="question">How absolute, relative, fixed and static positions differ?</p>
+    <ul>
+      <li>static: Default (not positioned)</li>
+      <li>relative: Positioned relative to itself</li>
+      <li>absolute: Positioned relative to nearest positioned ancestor</li>
+      <li>fixed: Positioned relative to the viewport</li>
+    </ul>
+  </div>
+  <div class="qa">
+    <p class="question">What are the differences between visibility hidden and display none?</p>
+    <ul>
+      <li>visibility: hidden hides the element but keeps its space.</li>
+      <li>display: none removes the element from layout flow.</li>
+    </ul>
+  </div>
+  <div class="qa">
+    <p class="question">Does CSS properties are case sensitive?</p>
+    <p>No, CSS property names are not case sensitive.</p>
+  </div>
+  <div class="qa">
+    <p class="question">Does padding-top or margin-top have effect on inline element?</p>
+    <p>No, margin-top and padding-top generally don’t affect inline elements.</p>
+  </div>
+  <div class="qa">
+    <p class="question">What is specificity? How do you calculate it?</p>
+    <p>Specificity determines which CSS rule is applied. It's calculated as:</p>
+    <p>Inline styles &gt; IDs &gt; Classes &gt; Elements</p>
+    <p>Example: #id (100), .class (10), p (1)</p>
+  </div>
+
+  <h2>JavaScript & Logic</h2>
+  <div class="qa">
+    <p class="question">Verify a prime number?</p>
+    <pre>function isPrime(n) {
+  if (n < 2) return false;
+  for (let i = 2; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) return false;
+  }
+  return true;
+}</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Find all prime factors of a number?</p>
+    <pre>function primeFactors(n) {
+  const factors = [];
+  for (let i = 2; i <= n; i++) {
+    while (n % i === 0) {
+      factors.push(i);
+      n /= i;
+    }
+  }
+  return factors;
+}</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Get nth Fibonacci number?</p>
+    <pre>function fibonacci(n) {
+  if (n <= 1) return n;
+  return fibonacci(n - 1) + fibonacci(n - 2);
+}</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Find the greatest common divisor of two numbers?</p>
+    <pre>function gcd(a, b) {
+  return b === 0 ? a : gcd(b, a % b);
+}</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Remove duplicate members from an array?</p>
+    <pre>const unique = [...new Set([1, 2, 2, 3])];</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Merge two sorted arrays?</p>
+    <pre>function merge(arr1, arr2) {
+  return [...arr1, ...arr2].sort((a, b) => a - b);
+}</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Swap two numbers without using a temp variable?</p>
+    <pre>[a, b] = [b, a];</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Reverse a string in JavaScript?</p>
+    <pre>'str'.split('').reverse().join('')</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Reverse words in a sentence?</p>
+    <pre>str.split(' ').reverse().join(' ')</pre>
+  </div>
+  <div class="qa">
+    <p class="question">Find the first non-repeating char in a string?</p>
+    <pre>function firstNonRepeat(str) {
+  for (let ch of str) {
+    if (str.indexOf(ch) === str.lastIndexOf(ch)) return ch;
+  }
+  return null;
+}</pre>
+  </div>
+
+  <h2>Backend & Deployment</h2>
+  <div class="qa">
+    <p class="question">What is Node.js?</p>
+    <p>Node.js is a JavaScript runtime built on Chrome's V8 engine for server-side scripting.</p>
+  </div>
+  <div class="qa">
+    <p class="question">What is Express.js and why is it used?</p>
+    <p>Express.js is a web framework for Node.js used to build APIs and web apps easily.</p>
+  </div>
+  <div class="qa">
+    <p class="question">How do you handle API routes?</p>
+    <pre>app.get('/api', (req, res) => res.send('Hello'));</pre>
+  </div>
+  <div class="qa">
+    <p class="question">What is MongoDB and how does it differ from SQL?</p>
+    <p>MongoDB is a NoSQL document database, SQL databases are relational.</p>
+  </div>
+  <div class="qa">
+    <p class="question">How do you authenticate users?</p>
+    <p>By verifying credentials using sessions, JWTs, or OAuth.</p>
+  </div>
+  <div class="qa">
+    <p class="question">What are environment variables?</p>
+    <p>Environment variables store sensitive config like DB passwords, loaded from .env files.</p>
+  </div>
+  <div class="qa">
+    <p class="question">How do you deploy a full stack app?</p>
+    <p>Using services like Vercel/Netlify for frontend and Heroku/Render for backend.</p>
+  </div>
+  <div class="qa">
+    <p class="question">What is REST API?</p>
+    <p>REST API is an architectural style that uses HTTP requests to access and modify data.</p>
+  </div>
+  <div class="qa">
+    <p class="question">What is Git and why do we use it?</p>
+    <p>Git is a version control system to track changes in code collaboratively.</p>
+  </div>
+  <div class="qa">
+    <p class="question">What is version control?</p>
+    <p>A system that records changes to files and helps manage project versions.</p>
+  </div>
+</body>
+</html>
